@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check required files
+        run: |
+          test -f README.md
+          test -f REPORT.md
+          test -f tutorial/vimtutor_notes.md
+          test -f scripts/open_vimtutor.sh
+
+      - name: Check script syntax
+        run: bash -n scripts/open_vimtutor.sh
+
+      - name: Check report content
+        run: |
+          grep -qi "Vim" README.md
+          grep -qi "vimtutor" README.md
+          grep -qi "georgij5920" README.md
+          grep -qi "Normal mode" REPORT.md
+          grep -qi "Insert mode" REPORT.md
+          grep -qi "Visual mode" REPORT.md
